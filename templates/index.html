@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flask First Project - 20240140035</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <div class="page">
+        <h1>Form Profil Mahasiswa TI</h1>
+
+        <form method="POST">
+            <input type="text" name="nama" placeholder="Nama Lengkap" required>
+            <input type="text" name="nim" placeholder="NIM" required>
+
+            <select name="jk" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+
+            <button type="submit">Simpan</button>
+        </form>
+
+        {% if data %}
+        <div class="hasil">
+            <h2>Profil Mahasiswa</h2>
+            <p><b>Nama</b>: {{ data.nama }}</p>
+            <p><b>NIM</b>: {{ data.nim }}</p>
+            <p><b>Jenis Kelamin</b>: {{ data.jk }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
